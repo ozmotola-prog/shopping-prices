@@ -1,0 +1,25 @@
+name: prices
+on:
+  schedule: [{cron: '40 4 * * *'}, {cron: '25 10 * * *'}]
+  push: {branches: [main]}
+  workflow_dispatch:
+permissions: {contents: write, actions: write}
+concurrency: prices
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: git fetch -q --depth 1 origin data && git worktree add -q prev origin/data || mkdir -p prev
+      - run: RAW=1 node collect.mjs
+      - name: publish as one commit, so the repository does not grow
+        run: |
+          cd out && git init -q -b data && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "prices $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+      - name: keep the daily schedule alive
+        run: gh api -X PUT repos/${{ github.repository }}/actions/workflows/prices.yml/enable
+        env: {GH_TOKEN: '${{ github.token }}'}
