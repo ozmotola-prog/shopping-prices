@@ -96,6 +96,29 @@ def bina2(host):
     def f(r):
         a=retry(lambda:requests.get(f'https://{host}.binaprojects.com/Main.aspx',headers=UA,timeout=40)); r['status']=a.status_code; r['or']=[html.unescape(x).strip() for x in re.findall(r'<option[^>]*>([^<]+)',a.text)]
     return f
-run('shufersal2',shuf2); run('osherad',cerb2('osherad',None)); run('tivtaam',cerb2('TivTaam',['021','025'])); run('city2',city2)
-for h in ('citymarketkiryatgat','citymarketgivatayim'): run(h,bina2(h))
+
+def osh(r):
+    S=requests.Session(); S.headers.update(UA); B='https://url.publishedprices.co.il'; tok=lambda t:(re.search(r'name="csrftoken" content="([^"]+)"',t) or [0,''])[1]
+    a=retry(lambda:S.get(B+'/login',timeout=40)); b=retry(lambda:S.post(B+'/login/user',data={'username':'osherad','password':'','Submit':'Sign in','csrftoken':tok(a.text)},timeout=40))
+    d=retry(lambda:S.post(B+'/file/json/dir',data={'sEcho':'1','iDisplayLength':'100000','iDisplayStart':'0','cd':'/','sSearch':'','csrftoken':tok(b.text)},timeout=60)).json(); n=sorted(x.get('fname') or x.get('name') for x in d['aaData'])
+    r['kinds']=sorted({re.match(r'[A-Za-z]+',x)[0] for x in n if re.match(r'[A-Za-z]+',x)}); r['odd']=[x for x in n if not re.match(r'(Price|Promo)',x)][:10]; r['full']=[x for x in n if x.startswith('PriceFull')]
+    p=r['full'][-1] if r['full'] else None
+    if p: x=unpack(S.get(B+'/file/d/'+p,timeout=90).content); r['head']=x[:500]; r.update(items(x))
+def city3(r):
+    S=requests.Session(); S.headers.update(UA); B='https://www.citymarket-shops.co.il'; a=retry(lambda:S.get(B+'/',timeout=40)).text
+    r['form']=[re.sub(r'\s+',' ',x)[:260] for x in re.findall(r'<(?:select|input|form)[^>]*>',a)]; r['opt']=re.findall(r'<option[^>]*>[^<]*(?:יהוד|חנויות כללי)[^<]*',a)
+    vals=[v for v in re.findall(r'<option[^>]*value="([^"]*)"[^>]*>[^<]*(?:אור יהודה|מונסון יהוד|חנויות כללי)',a)]
+    for v in vals:
+        h=retry(lambda:S.get(B+'/',params={'p':1,'s':html.unescape(v),'f':'','t':'','d':''},timeout=40)).text; rows=re.findall(r'<tr.*?</tr>',h,re.S); r['s='+v]=[re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',x))[:170] for x in rows][:5]
+        k=re.search(r'Stores\w*7290000000003.*?/downloadFile/([\w-]+)',h,re.S)
+        if k and 'n' not in r:
+            x=unpack(S.get(B+'/downloadFile/'+k[1],timeout=60).content); t=stores(x); r['n']=len(t); r['near']=near(t); r['shamir']=[z for z in t if 'שמיר' in str(z)]; r['raw']=x[:700]
+def bstores(host):
+    def f(r):
+        u=f'https://{host}.binaprojects.com/'; d=retry(lambda:requests.get(u+'MainIO_Hok.aspx',params={'_':int(time.time()*1000),'WStore':0,'WDate':'','WFileType':1},headers=UA,timeout=40)).json(); r['files']=[x['FileNm'] for x in d][:3]
+        for x in d[:1]:
+            j=requests.get(u+'Download.aspx',params={'FileNm':x['FileNm']},headers=UA,timeout=40).json(); y=unpack(requests.get(j[0]['SPath'],headers=UA,timeout=60).content); t=stores(y); r['n']=len(t); r['near']=near(t); r['shamir']=[z for z in t if 'שמיר' in str(z)]
+    return f
+run('osherad',osh); run('city3',city3)
+for h in ('citymarketkiryatgat','citymarketgivatayim'): run(h,bstores(h))
 json.dump(R,open('probe/result.json','w'),ensure_ascii=False,indent=1)
