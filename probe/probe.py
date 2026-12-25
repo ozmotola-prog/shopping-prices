@@ -58,6 +58,44 @@ def bina(host):
     def f(r):
         a=requests.get(f'https://{host}.binaprojects.com/MainIO_Hok.aspx',params={'_':int(time.time()*1000),'WStore':0,'WDate':'','WFileType':0},headers=UA,timeout=40); r['status']=a.status_code; d=a.json(); r['files']=len(d); r['stores']=sorted({str(x.get('Store')) for x in d})[:60]
     return f
-run('shufersal',shuf); run('osherad web',cerb('osherad')); run('tivtaam web',cerb('TivTaam')); run('osherad ftp',ftp('osherad')); run('tivtaam ftp',ftp('TivTaam'))
-run('citymarket',city); run('citymarket kiryat gat',bina('citymarketkiryatgat'))
+
+def retry(fn,n=5):
+    for k in range(n):
+        try: return fn()
+        except requests.RequestException as e:
+            if k==n-1: raise
+            time.sleep(6*(k+1))
+def items(x):
+    L=re.findall(r'<(?:item|product)>(.*?)</(?:item|product)>',x,re.S|re.I); g=lambda m,t:(re.search(rf'<{t}>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</{t}>',m,re.S|re.I) or [0,''])[1].strip()
+    return {'count':len(L),'milk':[(g(m,'itemcode'),g(m,'itemname') or g(m,'itemnm'),g(m,'itemprice'),g(m,'priceupdatedate') or g(m,'priceupdatetime')) for m in L if 'חלב' in m and '3%' in m][:4],'first':L[0][:900] if L else ''}
+def shuf2(r):
+    S=requests.Session(); S.headers.update(UA)
+    for st in (300,205):
+        h=retry(lambda:S.get(f'https://prices.shufersal.co.il/FileObject/UpdateCategory?catID=2&storeId={st}',timeout=40)); l=[html.unescape(u) for u in re.findall(r'href="(https://[^"]+?\.gz[^"]*)"',h.text)]
+        r[str(st)]={'files':[u.split('?')[0].split('/')[-1] for u in l][:2],**(items(unpack(S.get(l[0],timeout=90).content)) if l else {})}
+def cerb2(user,ids):
+    def f(r):
+        S=requests.Session(); S.headers.update(UA); B='https://url.publishedprices.co.il'; tok=lambda t:(re.search(r'name="csrftoken" content="([^"]+)"',t) or [0,''])[1]
+        a=retry(lambda:S.get(B+'/login',timeout=40)); b=retry(lambda:S.post(B+'/login/user',data={'username':user,'password':'','Submit':'Sign in','csrftoken':tok(a.text)},timeout=40)); r['login']=b.url
+        d=retry(lambda:S.post(B+'/file/json/dir',data={'sEcho':'1','iDisplayLength':'100000','iDisplayStart':'0','cd':'/','sSearch':'','csrftoken':tok(b.text)},timeout=60)).json(); n=sorted(x.get('fname') or x.get('name') for x in d['aaData']); r['files']=len(n)
+        sf=[x for x in n if x.lower().startswith('stores')]; r['storeFiles']=sf[-2:]; s=stores(unpack(retry(lambda:S.get(B+'/file/d/'+sf[-1],timeout=60)).content)); r['all']=[' | '.join((x['id'],x['name'],x['addr'],x['city'])) for x in s]
+        for i in ids or [x['id'] for x in near(s)][:2]:
+            p=[x for x in n if x.lower().startswith('pricefull') and f'-{i}-' in x]; r['store '+i]={'files':p[-2:],**(items(unpack(retry(lambda:S.get(B+'/file/d/'+p[-1],timeout=90)).content)) if p else {})}
+    return f
+def city2(r):
+    S=requests.Session(); S.headers.update(UA); B='https://www.citymarket-shops.co.il'; a=retry(lambda:S.get(B+'/',timeout=40))
+    r['selects']=[(m[0],re.findall(r'<option[^>]*value="([^"]*)"[^>]*>([^<]*יהוד[^<]*)',m[1])) for m in re.findall(r'<select[^>]*name="([^"]*)"[^>]*>(.*?)</select>',a.text,re.S)]
+    for nm,op in r['selects']:
+        for v,t in op:
+            h=S.get(B+'/',params={'p':1,'s':'','f':'','t':'','d':'',nm:v},timeout=40).text; r['rows '+t]=[re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',x))[:160] for x in re.findall(r'<tr.*?</tr>',h,re.S)][:6]
+    h=S.get(B+'/',params={'p':1,'s':'','f':'','t':'','d':''},timeout=40).text
+    for q in ({'t':'Stores'},{'f':'Stores'}):
+        h=S.get(B+'/',params={'p':1,'s':'','f':'','t':'','d':'',**q},timeout=40).text; k=re.search(r'Stores\w*?7290\d+[^<]*.*?/downloadFile/([\w-]+)',h,re.S)
+        if k: x=unpack(S.get(B+'/downloadFile/'+k[1],timeout=60).content); r['storesNear']=near(stores(x)); r['shamir']=[z for z in stores(x) if 'שמיר' in str(z)]; r['n']=len(stores(x)); break
+def bina2(host):
+    def f(r):
+        a=retry(lambda:requests.get(f'https://{host}.binaprojects.com/Main.aspx',headers=UA,timeout=40)); r['status']=a.status_code; r['or']=[html.unescape(x).strip() for x in re.findall(r'<option[^>]*>([^<]+)',a.text)]
+    return f
+run('shufersal2',shuf2); run('osherad',cerb2('osherad',None)); run('tivtaam',cerb2('TivTaam',['021','025'])); run('city2',city2)
+for h in ('citymarketkiryatgat','citymarketgivatayim'): run(h,bina2(h))
 json.dump(R,open('probe/result.json','w'),ensure_ascii=False,indent=1)
