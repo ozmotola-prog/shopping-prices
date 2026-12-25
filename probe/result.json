@@ -1,251 +1,199 @@
 {
- "shufersal2": {
-  "300": {
-   "files": [
-    "PriceFull7290027600007-006-300-20261225-030000.gz"
-   ],
-   "count": 7866,
-   "milk": [
-    [
-     "7290000041407",
-     "גיל בד\"ץ מועשר 3% 125מל",
-     "1.11",
-     "2026-04-30T08:39:00"
-    ],
-    [
-     "7290000042015",
-     "חלב 3% מהדרין שקית 1 ל",
-     "6.41",
-     "2026-04-30T08:39:00"
-    ],
-    [
-     "7290000042367",
-     "חלב טרי3% שומן בקבוק 1ל",
-     "7.35",
-     "2026-04-30T08:39:00"
-    ],
-    [
-     "7290000044880",
-     "באדי מעדן תות 3% 500 גרם",
-     "9.40",
-     "2025-05-27T12:34:00"
-    ]
-   ],
-   "first": "\r\n      <PriceUpdateTime>2026-11-24T12:07:00</PriceUpdateTime>\r\n      <ItemCode>10900302814</ItemCode>\r\n      <LastSaleDateTime>2026-12-23T17:40:32</LastSaleDateTime>\r\n      <ItemType>1</ItemType>\r\n      <ItemName>ניילון נצמד 30ס\"מ30* מטר</ItemName>\r\n      <ManufactureName>ריינולדס</ManufactureName>\r\n      <ManufactureCountry>CN</ManufactureCountry>\r\n      <ManufactureItemDescription>ניילון נצמד 30ס\"מ*30 מטר</ManufactureItemDescription>\r\n      <UnitQty>מטרים</UnitQty>\r\n      <Quantity>30.00</Quantity>\r\n      <UnitOfMeasure>מטרים</UnitOfMeasure>\r\n      <bIsWeighted>0</bIsWeighted>\r\n      <QtyInPackage>1</QtyInPackage>\r\n      <ItemPrice>10.00</ItemPrice>\r\n      <UnitOfMeasurePrice>0.33</UnitOfMeasurePrice>\r\n      <AllowDiscount>1</AllowDiscount>\r\n      <ItemStatus />\r\n    "
-  },
-  "205": {
-   "files": [
-    "PriceFull7290027600007-002-205-20261225-030000.gz"
-   ],
-   "count": 8904,
-   "milk": [
-    [
-     "7290000042015",
-     "חלב 3% מהדרין שקית 1 ל",
-     "6.41",
-     "2026-04-30T08:22:00"
-    ],
-    [
-     "7290000042503",
-     "חלב עמיד הומוגני 3% 1 ל",
-     "9.10",
-     "2025-05-11T07:18:00"
-    ],
-    [
-     "7290000044880",
-     "באדי מעדן תות 3% 500 גרם",
-     "10.10",
-     "2025-05-11T07:18:00"
-    ],
-    [
-     "7290000056845",
-     "חלב טרי הומוגני3% 1.5ל",
-     "11.02",
-     "2026-04-30T08:22:00"
-    ]
-   ],
-   "first": "\r\n      <PriceUpdateTime>2025-12-15T06:17:00</PriceUpdateTime>\r\n      <ItemCode>10900035187</ItemCode>\r\n      <LastSaleDateTime>2026-12-24T09:57:10</LastSaleDateTime>\r\n      <ItemType>1</ItemType>\r\n      <ItemName>שקיות זיפר M 25 יחידות</ItemName>\r\n      <ManufactureName>ריינולדס</ManufactureName>\r\n      <ManufactureCountry>TH</ManufactureCountry>\r\n      <ManufactureItemDescription>שקיות זיפר M 25 יחידות</ManufactureItemDescription>\r\n      <UnitQty>יחידות</UnitQty>\r\n      <Quantity>1.00</Quantity>\r\n      <UnitOfMeasure>יחידות</UnitOfMeasure>\r\n      <bIsWeighted>0</bIsWeighted>\r\n      <QtyInPackage>1</QtyInPackage>\r\n      <ItemPrice>16.90</ItemPrice>\r\n      <UnitOfMeasurePrice>16.90</UnitOfMeasurePrice>\r\n      <AllowDiscount>1</AllowDiscount>\r\n      <ItemStatus />\r\n    "
-  },
-  "ok": true,
-  "sec": 1.8
- },
  "osherad": {
-  "login": "https://url.publishedprices.co.il/file",
-  "files": 167,
-  "storeFiles": [],
-  "ok": false,
-  "error": "IndexError: list index out of range",
-  "sec": 3.1
- },
- "tivtaam": {
-  "login": "https://url.publishedprices.co.il/file",
-  "files": 205,
-  "storeFiles": [
-   "Stores7290873255550-000-20261224-050501.xml",
-   "Stores7290873255550-000-20261225-050501.xml"
+  "kinds": [
+   "Price",
+   "PriceFull",
+   "Promo",
+   "PromoFull"
   ],
-  "all": [
-   "002 | נתניה | בני גאון 2 | 7400",
-   "003 | אשדוד | ז'בוטינסקי 45 מתחם סטאר סנטר | 70",
-   "006 | בת ים | אהוד קינמון 14 | 6200",
-   "007 | אשקלון | התחיה 1 | 7100",
-   "010 | כרמיאל | מעלה כמון 3 מתחם ביג | 1139",
-   "012 | חוצות המפרץ (קריות) | החרושת 10 מתחם חוצות המפרץ | 4000",
-   "014 | ראשון מזרח | המכבים 62 צומת בית דגן | 8300",
-   "015 | באר שבע חדש | יצחק נפחא 25 מתחם מבנה | 9000",
-   "017 | מודיעין ישפרו | שדרות המלאכות 12 | 1200",
-   "018 | רחובות | אופנהימר 2 | 8400",
-   "019 | רמת החייל | דבורה הנביאה 122 | 5000",
-   "020 | חולון עזריאלי | הרוקמים 26 | 6600",
-   "021 | יהוד | אלטלף 1 | 9400",
-   "022 | קניון דרורים | קניון דרורים | 386",
-   "023 | קיסריה | דולב 14 | 1167",
-   "024 | הוד השרון | סוקולוב 46 כיכר המושבה | 9700",
-   "025 | צומת סביון | השדרה האקדמית 4 בקעת אונו | 587",
-   "030 | מפגש מזרע | קיבוץ מזרע | 104",
-   "051 | דלי רעננה | אחוזה 269 פארק מול | 8700",
-   "052 | הרצליה | בן גוריון 56 פינת בר כוכבא | 6400",
-   "056 | טופ דן | פנחס רוזן 72 | 5000",
-   "057 | מאז\"ה | מאז\"ה 40 | 5000",
-   "058 | בן-יהודה 130 | בן יהודה 130 פינת בן גוריון | 5000",
-   "059 | בן יהודה 181 | בן יהודה 181 | 5000",
-   "061 | חשמונאים 91 | חשמונאים 91 | 5000",
-   "063 | אבן גבירול 64 | אבן גבירול 64 | 5000",
-   "068 | סירקין 13 | סירקין 13 | 6300",
-   "070 | יפו | שדרות ירושלים 4 | 5000",
-   "071 | פרישמן | פרישמן 13 | 5000",
-   "073 | פנקס 2 | אבן גבירול 164 | 5000",
-   "074 | ארלוזורוב | ארלוזורוב 149 | 5000",
-   "075 | יהודה מכבי | יהודה מכבי 69 | 5000",
-   "079 | חולון סיטי קוגל | שדרות לוי אשכול 30 | 6600",
-   "080 | יגאל אלון דלי | יגאל אלון 94 | 5000",
-   "082 | דלי כורזין גבעתיים | תפוצות ישראל 6 | 6300",
-   "083 | מרכז כיתן | פנחס רוזן 67 | 5000",
-   "084 | דלי איינשטיין | איינשטיין 10 | 5000",
-   "085 | בית הדובדבן - אונו | הדובדבן 7 | 2620",
-   "087 | מונטיפיורי פתח תקוה | רוטישילד 57 | 7900",
-   "088 | רמת אפעל | דרך שיבא 16 | 8600",
-   "089 | קינג גורג | קינג גורג 8 | 5000",
-   "091 | המסגר | המסגר 37 | 5000",
-   "092 | מחניים | מחניים 4 | 4000",
-   "093 | כפר סבא הירוקה | נעמי שמר 15 | 6900",
-   "094 | קרית מוצקין | ש\"י עגנון 16 | 8200",
-   "096 | פרוטיאה בים - ראשל\"צ | הטיילת (אחי דקר) 13 | 8300",
-   "097 | טיב טעם גדרה | unknown | 2550",
-   "156 | עדן גן העיר | אבן גבירול 71 | 5000",
-   "502 | ליקוט נתניה |  | 7400",
-   "503 | ליקוט טיב טעם אשדוד |  | 70",
-   "512 | ליקוט טיב טעם קריות |  | 4000",
-   "514 | ליקוט ראשון מזרח |  | 8300",
-   "515 | ליקוט טיב באר שבע |  | 9000",
-   "519 | ליקוט רמת החייל |  | 5000",
-   "523 | ליקוט קיסריה |  | 1167"
+  "odd": [],
+  "full": [
+   "PriceFull7290103152017-001-001-20261225-080001.gz",
+   "PriceFull7290103152017-001-001-20261225-110501.gz",
+   "PriceFull7290103152017-001-003-20261225-080003.gz",
+   "PriceFull7290103152017-001-003-20261225-110501.gz",
+   "PriceFull7290103152017-001-005-20261225-080001.gz",
+   "PriceFull7290103152017-001-005-20261225-110502.gz",
+   "PriceFull7290103152017-001-006-20261225-080010.gz",
+   "PriceFull7290103152017-001-006-20261225-105001.gz",
+   "PriceFull7290103152017-001-009-20261225-080011.gz",
+   "PriceFull7290103152017-001-009-20261225-110501.gz",
+   "PriceFull7290103152017-001-010-20261225-080017.gz",
+   "PriceFull7290103152017-001-010-20261225-110502.gz",
+   "PriceFull7290103152017-001-011-20261225-071004.gz",
+   "PriceFull7290103152017-001-011-20261225-110501.gz",
+   "PriceFull7290103152017-001-013-20261225-080002.gz",
+   "PriceFull7290103152017-001-013-20261225-111502.gz",
+   "PriceFull7290103152017-001-014-20261225-080009.gz",
+   "PriceFull7290103152017-001-014-20261225-110501.gz",
+   "PriceFull7290103152017-001-016-20261225-080010.gz",
+   "PriceFull7290103152017-001-016-20261225-110501.gz",
+   "PriceFull7290103152017-001-018-20261225-080001.gz",
+   "PriceFull7290103152017-001-018-20261225-110501.gz",
+   "PriceFull7290103152017-001-019-20261225-080014.gz",
+   "PriceFull7290103152017-001-019-20261225-110502.gz",
+   "PriceFull7290103152017-001-020-20261225-080002.gz",
+   "PriceFull7290103152017-001-020-20261225-110501.gz",
+   "PriceFull7290103152017-001-022-20261225-080000.gz",
+   "PriceFull7290103152017-001-022-20261225-110501.gz",
+   "PriceFull7290103152017-001-023-20261225-080000.gz",
+   "PriceFull7290103152017-001-023-20261225-105001.gz",
+   "PriceFull7290103152017-001-024-20261225-080002.gz",
+   "PriceFull7290103152017-001-024-20261225-110602.gz",
+   "PriceFull7290103152017-001-025-20261225-080018.gz",
+   "PriceFull7290103152017-001-025-20261225-110501.gz",
+   "PriceFull7290103152017-001-026-20261225-080003.gz",
+   "PriceFull7290103152017-001-026-20261225-110501.gz",
+   "PriceFull7290103152017-001-028-20261225-070016.gz",
+   "PriceFull7290103152017-001-028-20261225-110501.gz",
+   "PriceFull7290103152017-001-029-20261225-080015.gz",
+   "PriceFull7290103152017-001-029-20261225-110501.gz",
+   "PriceFull7290103152017-001-030-20261225-080013.gz",
+   "PriceFull7290103152017-001-030-20261225-110501.gz",
+   "PriceFull7290103152017-001-031-20261225-080018.gz",
+   "PriceFull7290103152017-001-031-20261225-110501.gz",
+   "PriceFull7290103152017-001-032-20261225-080014.gz",
+   "PriceFull7290103152017-001-032-20261225-110501.gz",
+   "PriceFull7290103152017-001-034-20261225-080006.gz",
+   "PriceFull7290103152017-001-034-20261225-110501.gz"
   ],
-  "store 021": {
-   "files": [
-    "PriceFull7290873255550-000-021-20261225-004008.gz"
+  "head": "<Root>\r\n  <ChainID>7290103152017</ChainID>\r\n  <SubChainID>001</SubChainID>\r\n  <StoreID>034</StoreID>\r\n  <BikoretNo>2</BikoretNo>\r\n  <Items>\r\n    <Item>\r\n      <PriceUpdateTime>2026-05-10T11:32:05.000</PriceUpdateTime>\r\n      <ItemCode>7290015652292</ItemCode>\r\n      <LastSaleDateTime>2026-12-02T18:38:34.000</LastSaleDateTime>\r\n      <ItemType>1</ItemType>\r\n      <ItemName>קבוקים 350 גרם ששון</ItemName>\r\n      <ManufactureName>דין שיווק</ManufactureName>\r\n      <ManufactureCountry>ישראל</Manufact",
+  "count": 5772,
+  "milk": [
+   [
+    "7290010945306",
+    "חלב 3% טרה 2 ליטר",
+    "14.40",
+    "2026-11-03T15:22:58.000"
    ],
-   "count": 8250,
-   "milk": [
-    [
-     "7290000042503",
-     "חלב עמיד 3% 1 ליטר",
-     "10.70",
-     "2024-11-18T14:26:00"
-    ],
-    [
-     "7290000056845",
-     "חלב קרטון 3% תנובה 1.5 ליטר",
-     "11.00",
-     "2026-05-07T17:20:00"
-    ],
-    [
-     "7290000522319",
-     "חלב טרי מהגולן 3% בקרטון 1 ליטר",
-     "7.35",
-     "2026-05-07T17:20:00"
-    ],
-    [
-     "7290003029815",
-     "חלב יטבתה 3% מועשר 2 ליטר",
-     "18.60",
-     "2026-11-09T08:57:00"
-    ]
+   [
+    "7290102398065",
+    "חלב 3% טרה 2 ליטר וס",
+    "14.40",
+    "2026-11-03T15:22:58.000"
    ],
-   "first": "\r\n      <PriceUpdateTime>2026-10-19T15:47:00</PriceUpdateTime>\r\n      <ItemCode>11182700923</ItemCode>\r\n      <LastSaleDateTime>2026-12-17T12:50:39</LastSaleDateTime>\r\n      <ItemType>1</ItemType>\r\n      <ItemName>שעועית אדומה בהירה 454 גרם</ItemName>\r\n      <ManufactureName>לא ידוע</ManufactureName>\r\n      <ManufactureCountry>לא ידוע</ManufactureCountry>\r\n      <ManufactureItemDescription>שעועית אדומה בהירה 4</ManufactureItemDescription>\r\n      <UnitQty>גרם</UnitQty>\r\n      <Quantity>454.00</Quantity>\r\n      <UnitOfMeasure>100 גרם</UnitOfMeasure>\r\n      <bIsWeighted>0</bIsWeighted>\r\n      <QtyInPackage>1</QtyInPackage>\r\n      <ItemPrice>11.90</ItemPrice>\r\n      <UnitOfMeasurePrice>2.62</UnitOfMeasurePrice>\r\n      <AllowDiscount>1</AllowDiscount>\r\n      <ItemStatus />\r\n    "
-  },
-  "store 025": {
-   "files": [
-    "PriceFull7290873255550-000-025-20261225-004008.gz"
+   [
+    "7290114311458",
+    "חלב מועשר 3% וויטמין",
+    "8.70",
+    "2026-05-10T11:33:16.000"
    ],
-   "count": 14180,
-   "milk": [
-    [
-     "7290000042503",
-     "חלב עמיד 3% 1 ליטר",
-     "10.70",
-     "2024-11-19T15:47:00"
-    ],
-    [
-     "7290000056845",
-     "חלב קרטון 3% תנובה 1.5 ליטר",
-     "11.00",
-     "2026-05-08T16:50:00"
-    ],
-    [
-     "7290000522319",
-     "חלב טרי מהגולן 3% בקרטון 1 ליטר",
-     "7.35",
-     "2026-05-08T16:50:00"
-    ],
-    [
-     "7290003029815",
-     "חלב יטבתה 3% מועשר 2 ליטר",
-     "18.60",
-     "2026-11-09T13:52:00"
-    ]
-   ],
-   "first": "\r\n      <PriceUpdateTime>2024-11-17T16:41:00</PriceUpdateTime>\r\n      <ItemCode>1101346</ItemCode>\r\n      <LastSaleDateTime>2026-12-19T15:07:49</LastSaleDateTime>\r\n      <ItemType>0</ItemType>\r\n      <ItemName>בוזנינה לבנה להב</ItemName>\r\n      <ManufactureName>לא ידוע</ManufactureName>\r\n      <ManufactureCountry>לא ידוע</ManufactureCountry>\r\n      <ManufactureItemDescription>בוזנינה לבנה        </ManufactureItemDescription>\r\n      <UnitQty>קילוגרם</UnitQty>\r\n      <Quantity>1.00</Quantity>\r\n      <UnitOfMeasure>1קילוגרם</UnitOfMeasure>\r\n      <bIsWeighted>1</bIsWeighted>\r\n      <QtyInPackage>0</QtyInPackage>\r\n      <ItemPrice>145.00</ItemPrice>\r\n      <UnitOfMeasurePrice>145.00</UnitOfMeasurePrice>\r\n      <AllowDiscount>1</AllowDiscount>\r\n      <ItemStatus />\r\n    "
-  },
+   [
+    "7290107932080",
+    "חלב מועשר 3% יטבתה 1",
+    "8.50",
+    "2026-05-10T11:36:05.000"
+   ]
+  ],
+  "first": "\r\n      <PriceUpdateTime>2026-05-10T11:32:05.000</PriceUpdateTime>\r\n      <ItemCode>7290015652292</ItemCode>\r\n      <LastSaleDateTime>2026-12-02T18:38:34.000</LastSaleDateTime>\r\n      <ItemType>1</ItemType>\r\n      <ItemName>קבוקים 350 גרם ששון</ItemName>\r\n      <ManufactureName>דין שיווק</ManufactureName>\r\n      <ManufactureCountry>ישראל</ManufactureCountry>\r\n      <ManufactureItemDescription>קבוקים 350 גרם ששון</ManufactureItemDescription>\r\n      <UnitQty>לא ידוע</UnitQty>\r\n      <Quantity>350.00</Quantity>\r\n      <UnitOfMeasure>100 גרם</UnitOfMeasure>\r\n      <bIsWeighted>0</bIsWeighted>\r\n      <QtyInPackage>לא ידוע</QtyInPackage>\r\n      <ItemPrice>10.90</ItemPrice>\r\n      <UnitOfMeasurePrice>0.03</UnitOfMeasurePrice>\r\n      <AllowDiscount>1</AllowDiscount>\r\n      <ItemStatus/>\r\n    ",
   "ok": true,
-  "sec": 6.7
+  "sec": 6.8
  },
- "city2": {
-  "selects": [],
-  "storesNear": [],
-  "shamir": [],
-  "n": 1,
+ "city3": {
+  "form": [
+   "<select id=\"ddlStores\" class=\"custom-select\">",
+   "<input type=\"text\" id=\"datepicker\" class=\"form-control\">",
+   "<select id=\"ddlFileType\" class=\"custom-select\">",
+   "<select id=\"ddlFileIsFull\" class=\"custom-select\">"
+  ],
+  "opt": [],
   "ok": true,
-  "sec": 15.7
+  "sec": 2.7
  },
  "citymarketkiryatgat": {
-  "status": 200,
-  "or": [
-   "' + Nm + '",
-   "' + Nm + '",
-   "הכל",
-   "מחסנים",
-   "מחירים",
-   "מבצעים",
-   "מחירים מלא",
-   "מבצעים מלא"
+  "files": [
+   "Stores7290058266241-000-20261225-020523.GZ",
+   "Stores7290058266241-000-20261224-020524.GZ",
+   "Stores7290058266241-000-20261223-020524.GZ"
+  ],
+  "n": 73,
+  "near": [
+   {
+    "id": "006",
+    "name": "חנקין חולון",
+    "addr": "חנקין 71",
+    "city": "6600",
+    "sub": ""
+   },
+   {
+    "id": "006",
+    "name": "סיטי מרקט חולון",
+    "addr": "שנקר 25",
+    "city": "6600",
+    "sub": ""
+   },
+   {
+    "id": "007",
+    "name": "רש\"י 33 רמת גן",
+    "addr": "רש\"י 33",
+    "city": "8600",
+    "sub": ""
+   },
+   {
+    "id": "007",
+    "name": "רש\"י 33 רמת גן",
+    "addr": "רש\"י 33",
+    "city": "8600",
+    "sub": ""
+   },
+   {
+    "id": "007",
+    "name": "רשי 33 רמת גן",
+    "addr": "רש\"י 33",
+    "city": "8600",
+    "sub": ""
+   },
+   {
+    "id": "008",
+    "name": "קרניצקי 7 רמת גן",
+    "addr": "קרניצקי 7",
+    "city": "8600",
+    "sub": ""
+   },
+   {
+    "id": "019",
+    "name": "סיטי מרקט פינסקר פתח תקווה",
+    "addr": "פינסקר 21",
+    "city": "7900",
+    "sub": ""
+   },
+   {
+    "id": "045",
+    "name": "קרית אונו",
+    "addr": "לוי אשכול 121",
+    "city": "2620",
+    "sub": ""
+   }
+  ],
+  "shamir": [
+   {
+    "id": "004",
+    "name": "יצחק שמיר מודיעין",
+    "addr": "יצחק שמיר 9",
+    "city": "1200",
+    "sub": ""
+   },
+   {
+    "id": "037",
+    "name": "יצחק שמיר 9 באר יעקב",
+    "addr": "יצחק שמיר 9",
+    "city": "2530",
+    "sub": ""
+   }
   ],
   "ok": true,
-  "sec": 0.9
+  "sec": 2.9
  },
  "citymarketgivatayim": {
-  "status": 200,
-  "or": [
-   "' + Nm + '",
-   "' + Nm + '",
-   "הכל",
-   "מחסנים",
-   "מחירים",
-   "מבצעים",
-   "מחירים מלא",
-   "מבצעים מלא"
+  "files": [
+   "StoresFull5359000000000-000-202609141000.gz",
+   "StoresFull5359000000000-000-202609140500.gz",
+   "StoresFull5359000000000-000-202609131000.gz"
   ],
+  "n": 1,
+  "near": [],
+  "shamir": [],
   "ok": true,
-  "sec": 0.8
+  "sec": 4.1
  }
 }
