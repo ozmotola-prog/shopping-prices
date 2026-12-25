@@ -59,9 +59,10 @@ if(!got.some(g=>g.m.size))throw new Error('nothing collected');
 const codes=new Set(got.flatMap(g=>[...g.m.keys()])),lines=[];
 for(const c of codes){const f=got.map(g=>g.m.get(c)),x=f.filter(Boolean).sort((a,b)=>b.n.length-a.n.length)[0];
   lines.push([c,x.n.replace(/\t/g,' ').slice(0,70),ctx.CAT_NAMES.indexOf(ctx.guess(x.n).cat),f.some(y=>y&&y.w)?1:0,...f.map(y=>y?y.p:'')].join('\t'));}
-const generic=fs.existsSync('generic.mjs')?(await import('./generic.mjs')).default(got):{};
+const rep=[];
+const generic=fs.existsSync('generic.mjs')?(await import('./generic.mjs')).default(got,rep):{};
 fs.mkdirSync('out',{recursive:true});
 fs.writeFileSync('out/prices.json.gz',zlib.gzipSync(JSON.stringify({v:1,at:new Date().toISOString(),stores:got.map(g=>({id:g.st.id,name:g.st.name,addr:g.st.addr,date:g.date,n:g.m.size})),generic,items:lines.join('\n')}),{level:9}));
-fs.writeFileSync('out/log.json',JSON.stringify(log,null,1));
+fs.writeFileSync('out/matches.txt',rep.join('\n'));fs.writeFileSync('out/log.json',JSON.stringify(log,null,1));
 if(process.env.RAW)fs.writeFileSync("out/raw.json.gz",zlib.gzipSync(JSON.stringify(got.map(g=>[...g.m.values()]))));
 console.log(lines.length,'products');

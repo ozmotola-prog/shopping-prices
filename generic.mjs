@@ -31,21 +31,20 @@ function size(x){ // גרם/מ"ל, מהשדות הרשמיים ואם אין מ�
 export default function(got,verbose){
   const out={},rep=[];
   for(const [names,label,yes,no,sz] of TABLE){
-    const Y=new RegExp(yes),N=no?new RegExp(no):null,row=got.map(g=>{
-      let best=null;for(const x of g.m.values()){const n=clean(x.n);if(!x.q&&x.q!=='')continue;if(!Y.test(n)||(N&&N.test(n)))continue;
-        let v=x.p;
-        if(sz==='kg'){if(!x.w)continue;}
-        else if(x.w)continue;
-        else if(sz==='each');
-        else if(Array.isArray(sz)){const s=size(x);if(!s.length||!s.every(k=>k>=sz[0]&&k<=sz[1]))continue;v=x.p/s[0];}
-        else if(/u$/.test(sz)){const k=sz.slice(0,-1);if(!new RegExp('(^|\\D)'+k+'(\\D|$)').test(n+' '+(Number(x.q)||'')))continue;}
-        if(!best||v<best.v)best={v,x};}
+    const Y=new RegExp(yes),N=no?new RegExp(no):null,val=(x,strict)=>{ // ערך להשוואה, או 0 אם לא מתאים
+      const n=clean(x.n);if(sz==='kg'?!x.w:x.w)return 0;if(strict&&(!Y.test(n)||(N&&N.test(n))))return 0;
+      if(Array.isArray(sz)){const s=size(x);if(strict&&(!s.length||!s.every(k=>k>=sz[0]&&k<=sz[1])))return 0;return x.p/(strict?s[0]:(sz[0]+sz[1])/2);}
+      if(strict&&/u$/.test(sz)&&!new RegExp('(^|\\D)'+sz.slice(0,-1)+'(\\D|$)').test(n+' '+(Number(x.q)||'')))return 0;
+      return x.p;};
+    // מוצר שזוהה בחנות אחת מזוהה לפי הברקוד גם בחנות שקיצרה את שמו
+    const codes=new Set();got.forEach(g=>{for(const x of g.m.values())if(!x.w&&x.c.length>=12&&val(x,true))codes.add(x.c);});
+    const row=got.map(g=>{let best=null;for(const x of g.m.values()){const v=val(x,true)||(codes.has(x.c)?val(x,false):0);if(v&&(!best||v<best.v))best={v,x};}
       return best?[best.x.p,best.x.n.slice(0,60),best.x.c.replace(/^0+/,'')]:null;});
     // מחיר שרחוק פי 2.5 מהחציון הוא כנראה מוצר אחר, ולכן לא מוצג
     const ps=row.filter(Boolean).map(r=>r[0]).sort((a,b)=>a-b),med=ps[ps.length>>1];const safe=row.map(r=>r&&ps.length>2&&(r[0]>med*2.5||r[0]<med/2.5)?null:r);
     if(safe.filter(Boolean).length){for(const n of names.split('|'))out[n]={l:label,k:sz==='kg'?1:0,s:safe};}
     rep.push(names.split('|')[0].padEnd(14)+' '+label+' :: '+safe.map(r=>r?r[0]+' '+r[1]:'—').join(' | '));
   }
-  if(verbose)console.log(rep.join('\n'));
+  if(verbose)verbose.push(...rep);
   return out;
 }
