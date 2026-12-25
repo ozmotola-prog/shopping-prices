@@ -63,5 +63,5 @@ const generic=fs.existsSync('generic.mjs')?(await import('./generic.mjs')).defau
 fs.mkdirSync('out',{recursive:true});
 fs.writeFileSync('out/prices.json.gz',zlib.gzipSync(JSON.stringify({v:1,at:new Date().toISOString(),stores:got.map(g=>({id:g.st.id,name:g.st.name,addr:g.st.addr,date:g.date,n:g.m.size})),generic,items:lines.join('\n')}),{level:9}));
 fs.writeFileSync('out/log.json',JSON.stringify(log,null,1));
-if(process.env.RAW){fs.writeFileSync('out/raw.json.gz',zlib.gzipSync(JSON.stringify(got.map(g=>[...g.m.values()]))));for(const u of ['osherad'])try{const s=await cerberus(u);fs.writeFileSync('out/names-'+u+'.txt',s.names.sort().join('\n'));}catch{}}
+if(process.env.RAW)fs.writeFileSync("out/raw.json.gz",zlib.gzipSync(JSON.stringify(got.map(g=>[...g.m.values()]))));
 console.log(lines.length,'products');

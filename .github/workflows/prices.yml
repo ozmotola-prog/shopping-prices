@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: git fetch -q --depth 1 origin data && git worktree add -q prev origin/data || mkdir -p prev
-      - run: RAW=1 node collect.mjs
+      - run: node collect.mjs
       - name: publish as one commit, so the repository does not grow
         run: |
           cd out && git init -q -b data && git add -A
